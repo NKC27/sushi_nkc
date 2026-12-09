@@ -10,7 +10,6 @@ The website includes a hero section, navigation menu, about section, popular foo
 ## Table of Contents
 
 - [Project Overview](#project-overview)
-- [Live Demo](#live-demo)
 - [Features](#features)
 - [Tech Stack](#tech-stack)
 - [Project Structure](#project-structure)
@@ -47,22 +46,6 @@ The goal of the project is to practise and demonstrate:
 - Mobile-friendly page sections
 
 The site has a premium restaurant feel, using bold imagery, Japanese-inspired typography, warm colours, and structured content sections.
-
----
-
-## Live Demo
-
-Add your live site link here once deployed:
-
-```md
-https://your-live-demo-link.com
-```
-
-Example deployment options:
-
-- Vercel
-- Netlify
-- GitHub Pages
 
 ---
 
