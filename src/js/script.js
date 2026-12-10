@@ -1,58 +1,37 @@
-// import images as relative image path won't work with vite/vercel.
-import check from '../assets/check.svg';
-import star from '../assets/star.svg';
-import sushi12 from '../assets/sushi-12.png';
-import sushi11 from '../assets/sushi-11.png';
-import sushi10 from '../assets/sushi-10.png';
-
 import AOS from 'aos';
 import 'aos/dist/aos.css';
 
-// init AOS animation
+// Scroll animations. AOS adds a class to each [data-aos] element as it scrolls
+// into view, and the CSS animates it in.
 AOS.init({
   duration: 1000,
   offset: 100,
+  disable: () => window.matchMedia('(prefers-reduced-motion: reduce)').matches,
 });
 
-const trendingSushis = [
-  'Make Sushi',
-  'Nigiri Sushi',
-  'Oshizushi',
-  'Temaki Sushi',
-  'Uramaki Sushi',
-  'Inari Sushi',
-];
+// Mobile menu: the menu button shows and hides the same links as the desktop
+// menu, and closes again when a link is chosen or Escape is pressed.
+const nav = document.querySelector('.header__nav');
+const menuButton = document.querySelector('.header__menu-toggle');
+const menu = document.querySelector('#site-menu');
 
-const trendingDrinks = [
-  'Oruncha',
-  'Ofukucha',
-  'Sakura Tea',
-  'Kombu-cha',
-  'Aojiru',
-  'Mugicha',
-];
+function setMenuOpen(open) {
+  nav.classList.toggle('is-open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+}
 
-const cards = [
-  {
-    imgSrc: sushi12,
-    alt: 'sushi-12',
-    title: 'Chezu Sushi',
-    rating: '4.8',
-    price: '$21.00',
-  },
-  {
-    imgSrc: sushi11,
-    alt: 'sushi-11',
-    title: 'Originale Sushi',
-    rating: '4.8',
-    price: '$21.00',
-    active: true,
-  },
-  {
-    imgSrc: sushi10,
-    alt: 'sushi-10',
-    title: 'Ramen Legendo',
-    rating: '4.8',
-    price: '$21.00',
-  },
-];
+menuButton.addEventListener('click', () => {
+  setMenuOpen(!nav.classList.contains('is-open'));
+});
+
+menu.addEventListener('click', (event) => {
+  if (event.target.closest('a')) setMenuOpen(false);
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+    setMenuOpen(false);
+    menuButton.focus();
+  }
+});

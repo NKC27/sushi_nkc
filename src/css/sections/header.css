@@ -65,3 +65,21 @@
 
   position: relative;
 }
+
+.header__menu-toggle {
+  display: flex;
+  padding: 6px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.header__menu-toggle img {
+  width: 28px;
+  height: 28px;
+}
+
+.header__menu-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}

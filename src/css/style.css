@@ -182,6 +182,30 @@ a {
   .header__menu-mobile {
     display: flex;
   }
+
+  .header__nav.is-open .header__menu {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    position: fixed;
+    top: 72px;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 28px 32px 32px;
+    background: var(--primary-color);
+    box-shadow: 0 20px 30px -20px rgba(0, 0, 0, 0.4);
+  }
+
+  .header__nav.is-open .header__menu li,
+  .header__nav.is-open .header__menu a {
+    color: #fff;
+  }
+
+  .header__nav.is-open .header__menu li:last-child {
+    display: none;
+  }
 }
 
 @media screen and (max-width: 550px) {
@@ -298,7 +322,7 @@ a {
     flex-direction: column;
   }
 
-  .trending-drink {
+  .trending-drinks {
     flex-direction: column-reverse;
   }
 

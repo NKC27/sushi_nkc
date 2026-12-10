@@ -16,7 +16,7 @@
           <div class="header__logo-overlay"></div>
         </div>
 
-        <ul class="header__menu" data-aos="fade-down">
+        <ul class="header__menu" id="site-menu" data-aos="fade-down">
           <li>
             <a href="#menu">Menu</a>
           </li>
@@ -30,15 +30,21 @@
             <a href="#about-us">About Us</a>
           </li>
           <li>
-            <img src="/src/assets/search.svg" alt="search" />
+            <img src="/src/assets/search.svg" alt="Search" />
           </li>
         </ul>
 
-        <ul class="header__menu-mobile" data-aos="fade-down">
-          <li>
-            <img src="/src/assets/menu.svg" alt="menu" />
-          </li>
-        </ul>
+        <div class="header__menu-mobile">
+          <button
+            type="button"
+            class="header__menu-toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+            aria-label="Open menu"
+          >
+            <img src="/src/assets/menu.svg" alt="" />
+          </button>
+        </div>
       </nav>
     </header>
 
@@ -137,22 +143,21 @@
       >
         <button class="popular-foods__filter-btn active">All</button>
         <button class="popular-foods__filter-btn">
-          <img src="/src/assets/sushi-9.png" alt="sushi 9" />
+          <img src="/src/assets/sushi-9.png" alt="" />
           Sushi
         </button>
         <button class="popular-foods__filter-btn">
-          <img src="/src/assets/sushi-8.png" alt="sushi 8" />
+          <img src="/src/assets/sushi-8.png" alt="" />
           Ramen
         </button>
         <button class="popular-foods__filter-btn">
-          <img src="/src/assets/sushi-7.png" alt="sushi 7" />
+          <img src="/src/assets/sushi-7.png" alt="" />
           Udon
         </button>
         <button class="popular-foods__filter-btn">
-          <img src="/src/assets/sushi-6.png" alt="sushi 6" />
-          Danggo
+          <img src="/src/assets/sushi-6.png" alt="" />
+          Dango
         </button>
-        <button class="popular-foods__filter-btn">All</button>
       </div>
 
       <div class="popular-foods__catalogue" data-aos="fade-up">
@@ -232,7 +237,7 @@
               <div class="trending__icon flex-center">
                 <img src="/src/assets/check.svg" alt="check" />
               </div>
-              <p>Make Sushi</p>
+              <p>Maki Sushi</p>
             </li>
             <li>
               <div class="trending__icon flex-center">
@@ -316,7 +321,7 @@
 
           <h3 class="sushi__title">Japanese Drinks</h3>
           <p class="sushi__description">
-            Feel the taste of the most delicious Japense drinks here.
+            Feel the taste of the most delicious Japanese drinks here.
           </p>
 
           <ul class="trending__list flex-between">
